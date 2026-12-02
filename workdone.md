@@ -116,3 +116,7 @@
 ## FAQ moved to /faq
 - FAQ removed from the homepage and served on its own page (`src/pages/faq.astro`); FAQPage JSON-LD now lives only there, the homepage keeps ProfilePage.
 - `/faq/` added to the sitemap and llms.txt; byline footer moved into a shared `Footer.astro`.
+
+## Egg Jump in projects, itch.io relabelled
+- Added Egg Jump (/egg-jump/) to "Things I've Built" and the game-dev FAQ answer.
+- The itch.io contact link now reads "Published games".

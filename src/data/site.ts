@@ -58,7 +58,7 @@ export const faqs: Faq[] = [
   {
     question: "Has Naman Jain worked on game development?",
     answer:
-      "Yes. Naman Jain built Territorial Attack, a 2D multiplayer Android game with 800+ downloads, and was Coordinator of the GameDev Club at IIT Kanpur, leading 40+ members and running a game-dev bootcamp for 1,200+ students.",
+      "Yes. Naman Jain built Egg Jump, a browser game playable at namanjain27.github.io/egg-jump, and Territorial Attack, a 2D multiplayer Android game with 800+ downloads, and was Coordinator of the GameDev Club at IIT Kanpur, leading 40+ members and running a game-dev bootcamp for 1,200+ students.",
   },
   {
     question: "What did Naman Jain do at IIT Kanpur?",
@@ -101,7 +101,8 @@ export const links: Contact[] = [
   { label: "GitHub", href: "https://github.com/namanjain27", icon: siGithub.path },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/jainnaman027/", icon: linkedinPath },
   { label: "Twitter", href: "https://x.com/jainnaman_27", icon: siX.path },
-  { label: "Itch.io", href: "https://naman-jain.itch.io/", icon: siItchdotio.path },
+  // Labelled by what it is (published games) rather than the platform name.
+  { label: "Published games", href: "https://naman-jain.itch.io/", icon: siItchdotio.path },
   { label: "Email", href: "mailto:jainnaman027@gmail.com", icon: mailPath },
 ];
 
@@ -130,6 +131,11 @@ export const projects: Item[] = [
     title: "TrackX — personal finance app with an AI consultant",
     meta: "full-stack",
     href: "https://github.com/namanjain27/expense-tracker",
+  },
+  {
+    title: "Egg Jump — browser game: hop an egg from nest to nest, up to space",
+    meta: "game",
+    href: "/egg-jump/",
   },
   {
     title: "Territorial Attack — 2D multiplayer Android game, 800+ downloads",

@@ -83,3 +83,8 @@
 ## Mascot colours in mobile dark mode
 - Added `<meta name="color-scheme" content="light dark">` so mobile browsers (Chrome/Samsung auto dark) stop force-inverting the page.
 - Mascot opts out of browser dark mode/forced colours (`color-scheme: only light`), so his colours stay the same in every theme.
+
+## AEO: structured data + llms.txt
+- Added JSON-LD (`src/components/StructuredData.astro`): Person linked to Sarvam AI (Organization) and IIT Kanpur, plus WebSite and ProfilePage, built from `site.ts`.
+- `/llms.txt` is generated from `site.ts` (`src/pages/llms.txt.ts`) with a summary, profiles, projects and experience.
+- Page title/description now name Sarvam AI, IIT Kanpur and game dev.

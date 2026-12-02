@@ -1,0 +1,64 @@
+---
+// JSON-LD for answer engines (Google, ChatGPT, Perplexity...). It states who
+// this site is about as machine-readable facts, built from src/data/site.ts
+// so it never drifts from the page content.
+import { getImage } from "astro:assets";
+import { profile, links, employer, almaMater, knowsAbout } from "../data/site";
+import photo from "../assets/naman.jpg";
+
+const site = Astro.site!.href;
+const photoUrl = new URL((await getImage({ src: photo, width: 400, format: "jpg" })).src, site).href;
+// Profiles elsewhere that are the same person (mailto isn't a profile).
+const sameAs = links.filter((l) => l.href.startsWith("http")).map((l) => l.href);
+
+const personId = `${site}#person`;
+const employerId = `${site}#sarvam-ai`;
+const almaMaterId = `${site}#iit-kanpur`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: profile.name,
+      url: site,
+      image: photoUrl,
+      description: profile.description,
+      jobTitle: profile.jobTitle,
+      email: `mailto:${profile.email}`,
+      homeLocation: { "@type": "Place", name: profile.location },
+      worksFor: { "@id": employerId },
+      alumniOf: { "@id": almaMaterId },
+      knowsAbout,
+      sameAs,
+    },
+    { "@type": "Organization", "@id": employerId, name: employer.name, url: employer.url },
+    {
+      "@type": "CollegeOrUniversity",
+      "@id": almaMaterId,
+      name: almaMater.name,
+      alternateName: almaMater.alternateName,
+      url: almaMater.url,
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site}#website`,
+      url: site,
+      name: profile.name,
+      description: profile.description,
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site}#profilepage`,
+      url: site,
+      name: profile.title,
+      isPartOf: { "@id": `${site}#website` },
+      mainEntity: { "@id": personId },
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

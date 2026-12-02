@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { profile } from "../data/site";
+import StructuredData from "../components/StructuredData.astro";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -13,17 +14,20 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <!-- Tells mobile browsers (Chrome/Samsung auto dark) the site has its own
          dark theme, so they don't force-invert colours like the mascot's -->
     <meta name="color-scheme" content="light dark" />
-    <title>{profile.name}</title>
+    <title>{profile.title}</title>
     <meta name="description" content={profile.description} />
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
-    <meta property="og:title" content={profile.name} />
+    <meta property="og:title" content={profile.title} />
     <meta property="og:description" content={profile.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:creator" content="@jainnaman_27" />
+    <!-- Short Markdown map of the site for AI tools -->
+    <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
+    <StructuredData />
     <!-- Runs before paint to avoid a light/dark flash -->
     <script is:inline>
       (function () {

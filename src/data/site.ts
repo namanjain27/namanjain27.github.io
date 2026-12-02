@@ -7,10 +7,35 @@ export type Item = { title: string; meta: string; href?: string; description?: s
 
 export const profile = {
   name: "Naman Jain",
+  // Page <title>: names the role and employer so search/answer engines match "Naman Jain Sarvam".
+  title: "Naman Jain — Forward Deployed Engineer at Sarvam AI",
   description:
-    "Forward Deployed Engineer at Sarvam AI, building end-to-end AI solutions for clients on Sarvam's stack. Also into multi-agent AI workflows and full-stack products.",
+    "Naman Jain is a Forward Deployed Engineer at Sarvam AI and an IIT Kanpur '24 graduate, building end-to-end AI solutions, multi-agent workflows, full-stack products and games.",
   email: "jainnaman027@gmail.com",
+  jobTitle: "Forward Deployed Engineer",
+  location: "Bangalore, India",
 };
+
+// Organisations named in the structured data (JSON-LD) and llms.txt, so answer
+// engines can tie "Naman Jain" to Sarvam AI and IIT Kanpur.
+export const employer = { name: "Sarvam AI", url: "https://www.sarvam.ai" };
+export const almaMater = {
+  name: "Indian Institute of Technology Kanpur",
+  alternateName: "IIT Kanpur",
+  url: "https://www.iitk.ac.in",
+};
+
+// Topics this site is about; feeds Person.knowsAbout in the JSON-LD.
+export const knowsAbout = [
+  "Artificial intelligence",
+  "Conversational AI voice agents",
+  "Multi-agent AI workflows",
+  "LangGraph",
+  "Full-stack development",
+  "Game development",
+  "Unity game engine",
+  "Machine learning",
+];
 
 // Each contact carries a 24x24 filled SVG path for its logo.
 export type Contact = { label: string; href: string; icon: string };

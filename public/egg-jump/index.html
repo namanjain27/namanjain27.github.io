@@ -216,6 +216,34 @@
         font-weight: 800;
         cursor: pointer;
       }
+      .row.static { cursor: default; margin-bottom: 8px; }
+      .seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        background: #e3e7f2;
+        border-radius: 12px;
+        padding: 4px;
+        gap: 4px;
+      }
+      .seg button, .zones button {
+        border: none;
+        border-radius: 9px;
+        background: transparent;
+        font: inherit;
+        font-size: 15px;
+        font-weight: 800;
+        color: #5a6280;
+        padding: 9px 4px;
+        cursor: pointer;
+      }
+      .seg button[aria-checked="true"] { color: #fff; }
+      .seg button.easy[aria-checked="true"] { background: #3fbf6f; }
+      .seg button.normal[aria-checked="true"] { background: #4a9de8; }
+      .seg button.hard[aria-checked="true"] { background: #e8584a; }
+      .zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+      .zones button { background: #f0f3fa; border: 2px solid #e3e7f2; font-size: 14px; }
+      .zones button[aria-checked="true"] { border-color: #4a9de8; background: #e8f2ff; color: #1c2340; }
+      .zones button:disabled { opacity: 0.45; cursor: default; }
       .desc { margin: 8px 0 20px; font-size: 14px; line-height: 1.4; color: #5a6280; }
       .done {
         width: 100%;
@@ -257,6 +285,7 @@
         <h3>Eggs</h3>
         <div class="grid" id="wardrobe-eggs"></div>
         <h3>Nests</h3>
+        <p class="desc" style="margin:-4px 0 10px">“Zone style” changes your nest to match each zone. Pick one to keep it everywhere.</p>
         <div class="grid" id="wardrobe-nests"></div>
         <button class="done" type="button" id="wardrobe-done">Done</button>
       </div>
@@ -264,15 +293,9 @@
     <div id="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
       <div class="panel">
         <h2 id="settings-title">Settings</h2>
-        <label class="row">
-          <span>Pass through nests</span>
-          <input type="checkbox" id="opt-pass-through" />
-          <span class="switch" aria-hidden="true"></span>
-        </label>
-        <p class="desc">
-          When on, the egg flies up through nests instead of bumping into them from below.
-          This makes the game relatively easier.
-        </p>
+        <div class="row static"><span>Difficulty</span></div>
+        <div class="seg" id="opt-difficulty" role="radiogroup" aria-label="Difficulty"></div>
+        <p class="desc" id="opt-difficulty-desc"></p>
         <label class="row">
           <span>Sound effects</span>
           <input type="checkbox" id="opt-sound" />
@@ -285,6 +308,9 @@
           <span class="switch" aria-hidden="true"></span>
         </label>
         <div class="gap"></div>
+        <div class="row static"><span>Start zone</span></div>
+        <div class="zones" id="opt-start-zone" role="radiogroup" aria-label="Start zone"></div>
+        <p class="desc" id="opt-start-desc">Reach a new zone to start your next game from there.</p>
         <button class="secondary" type="button" id="settings-restart">Restart game</button>
         <button class="done" type="button" id="settings-done">Done</button>
       </div>

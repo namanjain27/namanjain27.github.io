@@ -103,3 +103,6 @@
 
 ## Egg Jump update: restart, cracked shell, low birds
 - Updated `public/egg-jump/` to the build with a Restart button, per-run feature unlocks, egg damage, low birds, up to 5 lives and slower crumbly nests.
+
+## Egg Jump update: difficulty, start zones, zone nests
+- Updated `public/egg-jump/` to the build with Easy/Normal/Hard difficulty and aim assist, start-from-zone, zone-matched nests, gentler wind and longer popups.

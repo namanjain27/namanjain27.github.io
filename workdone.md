@@ -106,3 +106,6 @@
 
 ## Egg Jump update: difficulty, start zones, zone nests
 - Updated `public/egg-jump/` to the build with Easy/Normal/Hard difficulty and aim assist, start-from-zone, zone-matched nests, gentler wind and longer popups.
+
+## Egg Jump update: zone hazards, Mama bird, stomps
+- Updated `public/egg-jump/` to the build with per-zone hazards (rocks, eagles, satellites, black holes), Mama bird, bird stomps, gentler crumbly/squeezy nests and an unlocked-features list in Settings.

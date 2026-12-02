@@ -61,6 +61,34 @@
         -webkit-tap-highlight-color: transparent;
       }
       #wardrobe-btn[hidden] { display: none; }
+      #mama-btn {
+        position: fixed;
+        bottom: max(16px, env(safe-area-inset-bottom));
+        right: max(16px, env(safe-area-inset-right));
+        height: 58px;
+        padding: 0 14px 0 8px;
+        border: 3px solid #fff;
+        border-radius: 29px;
+        background: #ff6f9c;
+        color: #fff;
+        font: 800 17px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+        box-shadow: 0 4px 0 rgba(20, 30, 60, 0.25);
+        -webkit-tap-highlight-color: transparent;
+      }
+      #mama-btn svg { width: 46px; height: 38px; }
+      #mama-btn:disabled { background: #b9a3ad; cursor: default; opacity: 0.8; }
+      #mama-btn.ready { animation: mama-pulse 1.2s ease-in-out infinite; }
+      @keyframes mama-pulse { 50% { transform: scale(1.07); } }
+      #mama-btn[hidden] { display: none; }
+      details.features { margin: 4px 0 18px; border: 2px solid #e3e7f2; border-radius: 12px; padding: 10px 12px; }
+      details.features summary { font-weight: 800; font-size: 16px; cursor: pointer; }
+      details.features .feat { margin-top: 10px; }
+      details.features .feat strong { display: block; font-size: 14px; }
+      details.features .feat span { font-size: 13px; line-height: 1.35; color: #5a6280; }
       #wardrobe-dot {
         position: absolute;
         top: 4px;
@@ -275,6 +303,16 @@
       </svg>
       <span id="wardrobe-dot" hidden></span>
     </button>
+    <button id="mama-btn" type="button" aria-label="Call Mama bird" hidden>
+      <svg viewBox="0 0 48 40" aria-hidden="true">
+        <ellipse cx="24" cy="22" rx="14" ry="11" fill="#ff8fb1"/>
+        <ellipse cx="28" cy="25" rx="7" ry="6" fill="#ffe3ec"/>
+        <ellipse cx="18" cy="16" rx="10" ry="5" fill="#e8608a" transform="rotate(-30 18 16)"/>
+        <path d="M37 19l8 3-8 3z" fill="#ffb02e"/>
+        <circle cx="31" cy="17" r="2" fill="#1c2340"/>
+      </svg>
+      <span id="mama-cost"></span>
+    </button>
     <div id="wardrobe" role="dialog" aria-modal="true" aria-labelledby="wardrobe-title" hidden>
       <div class="panel wide">
         <h2 id="wardrobe-title">Wardrobe</h2>
@@ -308,6 +346,10 @@
           <span class="switch" aria-hidden="true"></span>
         </label>
         <div class="gap"></div>
+        <details class="features" id="opt-features">
+          <summary>Unlocked features (<span id="opt-features-count">0</span>)</summary>
+          <div id="opt-features-list"></div>
+        </details>
         <div class="row static"><span>Start zone</span></div>
         <div class="zones" id="opt-start-zone" role="radiogroup" aria-label="Start zone"></div>
         <p class="desc" id="opt-start-desc">Reach a new zone to start your next game from there.</p>

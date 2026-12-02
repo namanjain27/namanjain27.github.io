@@ -100,3 +100,6 @@
 
 ## Egg Jump update: special nests, wardrobe, zones, hazards
 - Updated `public/egg-jump/` to the build with special nests, egg skins/nest themes, height zones and hazards, plus reachable feathers and regrowing crumbly nests.
+
+## Egg Jump update: restart, cracked shell, low birds
+- Updated `public/egg-jump/` to the build with a Restart button, per-run feature unlocks, egg damage, low birds, up to 5 lives and slower crumbly nests.

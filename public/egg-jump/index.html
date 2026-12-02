@@ -203,6 +203,19 @@
       .row input:checked + .switch { background: #4a9de8; }
       .row input:checked + .switch::after { transform: translateX(22px); }
       .row input:focus-visible + .switch { outline: 3px solid #1c2340; outline-offset: 2px; }
+      .secondary {
+        width: 100%;
+        height: 46px;
+        margin-bottom: 10px;
+        border: 2px solid #1c2340;
+        border-radius: 12px;
+        background: #fff;
+        color: #1c2340;
+        font: inherit;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: pointer;
+      }
       .desc { margin: 8px 0 20px; font-size: 14px; line-height: 1.4; color: #5a6280; }
       .done {
         width: 100%;
@@ -272,6 +285,7 @@
           <span class="switch" aria-hidden="true"></span>
         </label>
         <div class="gap"></div>
+        <button class="secondary" type="button" id="settings-restart">Restart game</button>
         <button class="done" type="button" id="settings-done">Done</button>
       </div>
     </div>

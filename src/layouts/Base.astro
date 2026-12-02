@@ -1,9 +1,13 @@
 ---
 import "../styles/global.css";
 import { profile } from "../data/site";
+import { getImage } from "astro:assets";
 import StructuredData from "../components/StructuredData.astro";
+import photo from "../assets/naman.jpg";
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// One absolute photo URL shared by og:image and the JSON-LD.
+const photoUrl = new URL((await getImage({ src: photo, width: 400, format: "jpg" })).src, Astro.site).href;
 ---
 
 <!doctype html>
@@ -22,12 +26,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={profile.title} />
     <meta property="og:description" content={profile.description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:image" content={photoUrl} />
+    <meta property="og:image:alt" content={profile.name} />
+    <meta property="profile:first_name" content="Naman" />
+    <meta property="profile:last_name" content="Jain" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:creator" content="@jainnaman_27" />
     <!-- Short Markdown map of the site for AI tools -->
     <link rel="alternate" type="text/markdown" href="/llms.txt" title="llms.txt" />
-    <StructuredData />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="me" href="https://github.com/namanjain27" />
+    <link rel="me" href="https://www.linkedin.com/in/jainnaman027/" />
+    <StructuredData photoUrl={photoUrl} />
     <!-- Runs before paint to avoid a light/dark flash -->
     <script is:inline>
       (function () {

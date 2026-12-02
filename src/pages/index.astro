@@ -4,10 +4,12 @@ import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import Mascot from "../components/Mascot.astro";
-import { profile, links, projects, experience, campus } from "../data/site";
+import Faq from "../components/Faq.astro";
+import { profile, links, projects, experience, campus, faqs, employer, lastUpdated } from "../data/site";
 import photo from "../assets/naman.jpg";
 
 const link = "slide-underline text-neutral-900 dark:text-neutral-100";
+const updatedLabel = lastUpdated.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 ---
 
 <Base>
@@ -28,9 +30,14 @@ const link = "slide-underline text-neutral-900 dark:text-neutral-100";
       </figure>
 
       <div class="reveal space-y-4 text-sm" style="--i:1">
+        {/* The page's single H1: names who the page is about in plain words, the strongest topic signal for search and answer engines. */}
+        <h1 class="text-base font-medium text-neutral-900 dark:text-neutral-100">
+          {profile.name}{" "}
+          <span class="block pt-0.5 text-sm font-normal text-neutral-500 dark:text-neutral-400">{profile.jobTitle} at {employer.name}</span>
+        </h1>
         <p class="leading-loose text-neutral-600 dark:text-neutral-400">
           {/* Explicit {" "} keeps spaces around links; Astro's HTML compression strips line breaks. */}
-          Hi, I'm <span class="text-neutral-900 dark:text-neutral-100">Naman Jain</span>. Currently at{" "}
+          Hi, I'm Naman. Currently at{" "}
           <a href="https://sarvam.ai" target="_blank" rel="noopener noreferrer" class={link}>Sarvam AI</a>{" "}
           as a Forward Deployed Engineer: the technical point of contact for clients, building complete
           solutions end to end on Sarvam's APIs and stack. Previously
@@ -62,6 +69,14 @@ const link = "slide-underline text-neutral-900 dark:text-neutral-100";
       <Section heading="Things I've Built" items={projects} index={2} />
       <Section heading="Work" items={experience} index={3} />
       <Section heading="At IIT Kanpur" items={campus} index={4} />
+      <Faq heading="FAQ" faqs={faqs} index={5} />
+
+      {/* Byline + freshness date: tells readers and crawlers who wrote the page and when. */}
+      <footer class="reveal border-t border-dotted border-neutral-300 pt-4 text-xs text-neutral-400 dark:border-neutral-700 dark:text-neutral-500" style="--i:6">
+        <p>
+          Written by {profile.name}. Last updated <time datetime={lastUpdated.toISOString().slice(0, 10)}>{updatedLabel}</time>.
+        </p>
+      </footer>
     </div>
   </main>
 </Base>

@@ -1,0 +1,29 @@
+---
+// Question-and-answer block. Questions are real <h3> headings and answers are
+// always-visible text, so answer engines can match a searcher's question to a
+// heading and quote the first sentence beneath it. Styled to match Section.
+import type { Faq } from "../data/site";
+
+interface Props {
+  heading: string;
+  faqs: Faq[];
+  index: number;
+}
+const { heading, faqs, index } = Astro.props;
+---
+
+<section class="reveal space-y-3" style={`--i:${index}`} aria-labelledby="faq-heading">
+  <h2 id="faq-heading" class="font-mono text-xs uppercase tracking-wider text-neutral-400 dark:text-neutral-500">
+    {heading}
+  </h2>
+  <div class="ml-[6px] space-y-4 border-l border-dotted border-neutral-300 py-1 pl-5 dark:border-neutral-600">
+    {
+      faqs.map((faq) => (
+        <div>
+          <h3 class="text-sm text-neutral-900 dark:text-neutral-100">{faq.question}</h3>
+          <p class="pt-1 text-sm leading-relaxed text-neutral-500 dark:text-neutral-400">{faq.answer}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

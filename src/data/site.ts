@@ -18,12 +18,59 @@ export const profile = {
 
 // Organisations named in the structured data (JSON-LD) and llms.txt, so answer
 // engines can tie "Naman Jain" to Sarvam AI and IIT Kanpur.
-export const employer = { name: "Sarvam AI", url: "https://www.sarvam.ai" };
+// Logo and profiles match Sarvam's own JSON-LD on sarvam.ai.
+export const employer = {
+  name: "Sarvam AI",
+  url: "https://www.sarvam.ai",
+  logo: "https://www.sarvam.ai/favicon-96.png",
+  sameAs: ["https://www.linkedin.com/company/sarvam-ai", "https://x.com/SarvamAI"],
+};
 export const almaMater = {
   name: "Indian Institute of Technology Kanpur",
   alternateName: "IIT Kanpur",
   url: "https://www.iitk.ac.in",
 };
+
+// Set at build time; shown as "Last updated" and used as dateModified/lastmod
+// so crawlers and answer engines know the page is current.
+export const lastUpdated = new Date();
+
+// Question-style FAQ shown on the page and mirrored as FAQPage JSON-LD.
+// Each answer opens with a direct, quotable sentence that names Naman Jain,
+// so an answer engine can lift it as-is.
+export type Faq = { question: string; answer: string };
+export const faqs: Faq[] = [
+  {
+    question: "Who is Naman Jain?",
+    answer:
+      "Naman Jain is a Forward Deployed Engineer at Sarvam AI in Bangalore and a 2024 graduate of IIT Kanpur. Before Sarvam AI, Naman was a Software Engineer at Ingram Micro working on big-data catalog systems.",
+  },
+  {
+    question: "What does Naman Jain do at Sarvam AI?",
+    answer:
+      "At Sarvam AI, Naman Jain is the technical point of contact for clients and builds their complete AI solutions on Sarvam's platform. That includes conversational AI voice agents on Samvaad, API integrations, call scheduling and retries, and Metabase analytics dashboards.",
+  },
+  {
+    question: "What AI projects has Naman Jain built?",
+    answer:
+      "Naman Jain has built a Voice Note Interpreter that translates voice notes across 22 Indian languages, a multi-agent BFSI claim verifier, RestroPilot AI reservation agents and EchoPilot, an AI customer support app and SDK. Most use LangGraph and multi-agent workflows.",
+  },
+  {
+    question: "Has Naman Jain worked on game development?",
+    answer:
+      "Yes. Naman Jain built Territorial Attack, a 2D multiplayer Android game with 800+ downloads, and was Coordinator of the GameDev Club at IIT Kanpur, leading 40+ members and running a game-dev bootcamp for 1,200+ students.",
+  },
+  {
+    question: "What did Naman Jain do at IIT Kanpur?",
+    answer:
+      "At IIT Kanpur, Naman Jain co-founded MatSoc, a 600+ member departmental society, coordinated the GameDev Club, and did ML research on creep-curve prediction for titanium alloys as a SURGE 2022 research intern.",
+  },
+  {
+    question: "How can I contact Naman Jain?",
+    answer:
+      "You can reach Naman Jain by email at jainnaman027@gmail.com or on LinkedIn at linkedin.com/in/jainnaman027.",
+  },
+];
 
 // Topics this site is about; feeds Person.knowsAbout in the JSON-LD.
 export const knowsAbout = [

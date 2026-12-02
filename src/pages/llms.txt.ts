@@ -1,7 +1,7 @@
 // Serves /llms.txt (https://llmstxt.org): a short Markdown map of the site for
 // AI tools. Built from src/data/site.ts at build time so it matches the page.
 import type { APIRoute } from "astro";
-import { profile, links, projects, experience, campus, employer, almaMater, type Item } from "../data/site";
+import { profile, links, projects, experience, campus, employer, almaMater, faqs, lastUpdated, type Item } from "../data/site";
 
 // Relative links (e.g. PDFs in /public) must be absolute for tools reading the file on its own.
 const absolute = (href: string, site: URL) => new URL(href, site).href;
@@ -40,6 +40,10 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## At IIT Kanpur",
     ...campus.map((c) => itemLine(c, siteUrl)),
+    "",
+    "## FAQ",
+    ...faqs.flatMap((f) => [`### ${f.question}`, f.answer, ""]),
+    `Last updated: ${lastUpdated.toISOString().slice(0, 10)}`,
     "",
   ].join("\n");
 

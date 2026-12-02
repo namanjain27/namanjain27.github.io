@@ -92,3 +92,8 @@
 ## Egg Jump game hosted at /egg-jump/
 - Added the Egg Jump browser game build (`public/egg-jump/index.html` + `game.js`), served as-is at https://namanjain27.github.io/egg-jump/.
 - Source lives in the private `egg-jump-game` repo; update by copying its `dist/` output here.
+
+## AEO round 2: sitemap, H1, FAQ
+- Added generated `/robots.txt` (welcomes AI crawlers, lists the sitemap) and `/sitemap.xml`; one visible H1 with name and role.
+- New FAQ section with question H3s (`src/components/Faq.astro`) mirrored as FAQPage JSON-LD, plus a "Written by / Last updated" footer.
+- JSON-LD gains Sarvam logo/sameAs, dateModified and author; og:image and profile meta added.

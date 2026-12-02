@@ -86,7 +86,10 @@
       #mama-btn[hidden] { display: none; }
       details.features { margin: 4px 0 18px; border: 2px solid #e3e7f2; border-radius: 12px; padding: 10px 12px; }
       details.features summary { font-weight: 800; font-size: 16px; cursor: pointer; }
-      details.features .feat { margin-top: 10px; }
+      details.features .feat { margin-top: 12px; display: grid; grid-template-columns: 64px 1fr; gap: 10px; align-items: center; }
+      details.features .feat .icon { width: 64px; height: 47px; border-radius: 10px; background: #eef4ff; display: grid; place-items: center; overflow: hidden; }
+      details.features .feat .icon canvas { width: 64px; height: 47px; }
+      details.features .feat .icon svg { width: 36px; height: 36px; }
       details.features .feat strong { display: block; font-size: 14px; }
       details.features .feat span { font-size: 13px; line-height: 1.35; color: #5a6280; }
       #wardrobe-dot {
@@ -268,6 +271,18 @@
       .seg button.easy[aria-checked="true"] { background: #3fbf6f; }
       .seg button.normal[aria-checked="true"] { background: #4a9de8; }
       .seg button.hard[aria-checked="true"] { background: #e8584a; }
+      .select {
+        width: 100%;
+        height: 46px;
+        border: 2px solid #e3e7f2;
+        border-radius: 12px;
+        background: #f6f8fd;
+        color: #1c2340;
+        font: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        padding: 0 12px;
+      }
       .zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
       .zones button { background: #f0f3fa; border: 2px solid #e3e7f2; font-size: 14px; }
       .zones button[aria-checked="true"] { border-color: #4a9de8; background: #e8f2ff; color: #1c2340; }
@@ -347,11 +362,12 @@
         </label>
         <div class="gap"></div>
         <details class="features" id="opt-features">
-          <summary>Unlocked features (<span id="opt-features-count">0</span>)</summary>
+          <summary>Field guide · <span id="opt-features-count">0</span> discovered</summary>
+          <p class="desc" style="margin:8px 0 0">Everything you’ve discovered so far, and how to use it.</p>
           <div id="opt-features-list"></div>
         </details>
-        <div class="row static"><span>Start zone</span></div>
-        <div class="zones" id="opt-start-zone" role="radiogroup" aria-label="Start zone"></div>
+        <label class="row static" for="opt-start-zone"><span>Start zone</span></label>
+        <select id="opt-start-zone" class="select"></select>
         <p class="desc" id="opt-start-desc">Reach a new zone to start your next game from there.</p>
         <button class="secondary" type="button" id="settings-restart">Restart game</button>
         <button class="done" type="button" id="settings-done">Done</button>

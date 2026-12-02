@@ -109,3 +109,6 @@
 
 ## Egg Jump update: zone hazards, Mama bird, stomps
 - Updated `public/egg-jump/` to the build with per-zone hazards (rocks, eagles, satellites, black holes), Mama bird, bird stomps, gentler crumbly/squeezy nests and an unlocked-features list in Settings.
+
+## Egg Jump update: field guide, start zone dropdown
+- Updated `public/egg-jump/` to the build with spaced-out feature intros, a Field guide in Settings, a start zone dropdown, always-moving nests, side-flying rocks and a 7-feather Mama bird.

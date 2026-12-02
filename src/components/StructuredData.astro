@@ -6,13 +6,15 @@ import { profile, links, employer, almaMater, knowsAbout, faqs, lastUpdated } fr
 
 interface Props {
   photoUrl: string; // absolute URL of the profile photo (resolved in Base so og:image shares it)
+  page: "home" | "faq";
 }
-const { photoUrl } = Astro.props;
+const { photoUrl, page } = Astro.props;
 const site = Astro.site!.href;
 const dateModified = lastUpdated.toISOString();
 // Profiles elsewhere that are the same person (mailto isn't a profile).
 const sameAs = links.filter((l) => l.href.startsWith("http")).map((l) => l.href);
 
+const faqUrl = new URL("/faq/", site).href;
 const personId = `${site}#person`;
 const employerId = `${site}#sarvam-ai`;
 const almaMaterId = `${site}#iit-kanpur`;
@@ -60,7 +62,9 @@ const jsonLd = {
       author: { "@id": personId },
       publisher: { "@id": personId },
     },
-    {
+    // Page-specific node: FAQ markup must sit on the page that shows the
+    // questions, so /faq gets FAQPage and the homepage gets ProfilePage.
+    page === "home" && {
       "@type": "ProfilePage",
       "@id": `${site}#profilepage`,
       url: site,
@@ -73,10 +77,10 @@ const jsonLd = {
       inLanguage: "en",
       primaryImageOfPage: photoUrl,
     },
-    {
+    page === "faq" && {
       "@type": "FAQPage",
-      "@id": `${site}#faq`,
-      url: site,
+      "@id": `${faqUrl}#faq`,
+      url: faqUrl,
       isPartOf: { "@id": `${site}#website` },
       about: { "@id": personId },
       dateModified,
@@ -86,7 +90,7 @@ const jsonLd = {
         acceptedAnswer: { "@type": "Answer", text: f.answer },
       })),
     },
-  ],
+  ].filter(Boolean),
 };
 ---
 

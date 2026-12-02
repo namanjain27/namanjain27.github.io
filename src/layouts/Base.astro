@@ -5,6 +5,12 @@ import { getImage } from "astro:assets";
 import StructuredData from "../components/StructuredData.astro";
 import photo from "../assets/naman.jpg";
 
+interface Props {
+  title?: string; // defaults to the homepage title
+  description?: string;
+  page?: "home" | "faq"; // picks the page-specific JSON-LD
+}
+const { title = profile.title, description = profile.description, page = "home" } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // One absolute photo URL shared by og:image and the JSON-LD.
 const photoUrl = new URL((await getImage({ src: photo, width: 400, format: "jpg" })).src, Astro.site).href;
@@ -18,13 +24,13 @@ const photoUrl = new URL((await getImage({ src: photo, width: 400, format: "jpg"
     <!-- Tells mobile browsers (Chrome/Samsung auto dark) the site has its own
          dark theme, so they don't force-invert colours like the mascot's -->
     <meta name="color-scheme" content="light dark" />
-    <title>{profile.title}</title>
-    <meta name="description" content={profile.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="author" content={profile.name} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.ico" />
-    <meta property="og:title" content={profile.title} />
-    <meta property="og:description" content={profile.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="profile" />
     <meta property="og:image" content={photoUrl} />
@@ -38,7 +44,7 @@ const photoUrl = new URL((await getImage({ src: photo, width: 400, format: "jpg"
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="me" href="https://github.com/namanjain27" />
     <link rel="me" href="https://www.linkedin.com/in/jainnaman027/" />
-    <StructuredData photoUrl={photoUrl} />
+    <StructuredData photoUrl={photoUrl} page={page} />
     <!-- Runs before paint to avoid a light/dark flash -->
     <script is:inline>
       (function () {

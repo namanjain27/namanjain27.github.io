@@ -27,6 +27,7 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Site",
     `- [Portfolio home](${siteUrl.href}): bio, projects, work experience and IIT Kanpur roles`,
+    `- [FAQ](${new URL("/faq/", siteUrl).href}): quick answers about ${profile.name}`,
     "",
     "## Profiles",
     ...profiles,

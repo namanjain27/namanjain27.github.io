@@ -112,3 +112,7 @@
 
 ## Egg Jump update: field guide, start zone dropdown
 - Updated `public/egg-jump/` to the build with spaced-out feature intros, a Field guide in Settings, a start zone dropdown, always-moving nests, side-flying rocks and a 7-feather Mama bird.
+
+## FAQ moved to /faq
+- FAQ removed from the homepage and served on its own page (`src/pages/faq.astro`); FAQPage JSON-LD now lives only there, the homepage keeps ProfilePage.
+- `/faq/` added to the sitemap and llms.txt; byline footer moved into a shared `Footer.astro`.

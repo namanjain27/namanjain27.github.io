@@ -4,12 +4,11 @@ import Base from "../layouts/Base.astro";
 import Section from "../components/Section.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import Mascot from "../components/Mascot.astro";
-import Faq from "../components/Faq.astro";
-import { profile, links, projects, experience, campus, faqs, employer, lastUpdated } from "../data/site";
+import Footer from "../components/Footer.astro";
+import { profile, links, projects, experience, campus, employer } from "../data/site";
 import photo from "../assets/naman.jpg";
 
 const link = "slide-underline text-neutral-900 dark:text-neutral-100";
-const updatedLabel = lastUpdated.toLocaleDateString("en-US", { month: "long", year: "numeric" });
 ---
 
 <Base>
@@ -69,14 +68,8 @@ const updatedLabel = lastUpdated.toLocaleDateString("en-US", { month: "long", ye
       <Section heading="Things I've Built" items={projects} index={2} />
       <Section heading="Work" items={experience} index={3} />
       <Section heading="At IIT Kanpur" items={campus} index={4} />
-      <Faq heading="FAQ" faqs={faqs} index={5} />
 
-      {/* Byline + freshness date: tells readers and crawlers who wrote the page and when. */}
-      <footer class="reveal border-t border-dotted border-neutral-300 pt-4 text-xs text-neutral-400 dark:border-neutral-700 dark:text-neutral-500" style="--i:6">
-        <p>
-          Written by {profile.name}. Last updated <time datetime={lastUpdated.toISOString().slice(0, 10)}>{updatedLabel}</time>.
-        </p>
-      </footer>
+      <Footer index={5} />
     </div>
   </main>
 </Base>

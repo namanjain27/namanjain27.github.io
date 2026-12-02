@@ -4,7 +4,7 @@ import type { APIRoute } from "astro";
 import { lastUpdated } from "../data/site";
 
 // Pages worth indexing. Add new routes here when the site grows.
-const paths = ["/", "/egg-jump/", "/llms.txt"];
+const paths = ["/", "/faq/", "/egg-jump/", "/llms.txt"];
 
 export const GET: APIRoute = ({ site }) => {
   const lastmod = lastUpdated.toISOString().slice(0, 10);

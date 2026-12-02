@@ -1,0 +1,20 @@
+---
+// Byline + freshness date: tells readers and crawlers who wrote the page and when.
+// Shared by every page so the byline stays identical.
+import { profile, lastUpdated } from "../data/site";
+
+interface Props {
+  index: number; // stagger position for the reveal animation
+}
+const { index } = Astro.props;
+const updatedLabel = lastUpdated.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+---
+
+<footer
+  class="reveal border-t border-dotted border-neutral-300 pt-4 text-xs text-neutral-400 dark:border-neutral-700 dark:text-neutral-500"
+  style={`--i:${index}`}
+>
+  <p>
+    Written by {profile.name}. Last updated <time datetime={lastUpdated.toISOString().slice(0, 10)}>{updatedLabel}</time>.
+  </p>
+</footer>

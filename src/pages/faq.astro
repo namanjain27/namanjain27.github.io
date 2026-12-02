@@ -1,0 +1,29 @@
+---
+// /faq: question-style answers about Naman Jain for search and answer engines.
+// Kept off the homepage so the portfolio stays lean; reachable via the sitemap
+// and llms.txt. Its FAQPage JSON-LD is added by Base (page="faq").
+import Base from "../layouts/Base.astro";
+import ThemeToggle from "../components/ThemeToggle.astro";
+import Faq from "../components/Faq.astro";
+import Footer from "../components/Footer.astro";
+import { profile, faqs } from "../data/site";
+
+const title = `FAQ — ${profile.name}`;
+const description = `Quick answers about ${profile.name}: work at Sarvam AI, IIT Kanpur, AI projects and game development.`;
+---
+
+<Base title={title} description={description} page="faq">
+  <ThemeToggle />
+  <main class="flex min-h-screen justify-center">
+    <div class="w-full max-w-2xl space-y-6 px-5 py-6 lg:py-16">
+      <div class="reveal space-y-2 text-sm" style="--i:0">
+        <a href="/" class="slide-underline text-xs text-neutral-500 dark:text-neutral-400">← {profile.name}</a>
+        <h1 class="text-base font-medium text-neutral-900 dark:text-neutral-100">
+          Frequently asked questions about {profile.name}
+        </h1>
+      </div>
+      <Faq heading="Quick answers" faqs={faqs} index={1} />
+      <Footer index={2} />
+    </div>
+  </main>
+</Base>

@@ -88,3 +88,7 @@
 - Added JSON-LD (`src/components/StructuredData.astro`): Person linked to Sarvam AI (Organization) and IIT Kanpur, plus WebSite and ProfilePage, built from `site.ts`.
 - `/llms.txt` is generated from `site.ts` (`src/pages/llms.txt.ts`) with a summary, profiles, projects and experience.
 - Page title/description now name Sarvam AI, IIT Kanpur and game dev.
+
+## Egg Jump game hosted at /egg-jump/
+- Added the Egg Jump browser game build (`public/egg-jump/index.html` + `game.js`), served as-is at https://namanjain27.github.io/egg-jump/.
+- Source lives in the private `egg-jump-game` repo; update by copying its `dist/` output here.

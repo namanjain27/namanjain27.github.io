@@ -97,3 +97,6 @@
 - Added generated `/robots.txt` (welcomes AI crawlers, lists the sitemap) and `/sitemap.xml`; one visible H1 with name and role.
 - New FAQ section with question H3s (`src/components/Faq.astro`) mirrored as FAQPage JSON-LD, plus a "Written by / Last updated" footer.
 - JSON-LD gains Sarvam logo/sameAs, dateModified and author; og:image and profile meta added.
+
+## Egg Jump update: special nests, wardrobe, zones, hazards
+- Updated `public/egg-jump/` to the build with special nests, egg skins/nest themes, height zones and hazards, plus reachable feathers and regrowing crumbly nests.

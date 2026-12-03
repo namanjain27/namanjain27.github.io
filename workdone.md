@@ -120,3 +120,6 @@
 ## Egg Jump in projects, itch.io relabelled
 - Added Egg Jump (/egg-jump/) to "Things I've Built" and the game-dev FAQ answer.
 - The itch.io contact link now reads "Published games".
+
+## Egg Jump update: new look, six zones, discoveries
+- Updated `public/egg-jump/` to the build with the new UI theme, six zones (Snowy Peaks and Starry Night added), in-play discovery toasts, pre-cracked nests, zone-dressed Mama bird and a Reset all progress option.
